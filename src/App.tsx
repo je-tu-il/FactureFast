@@ -64,11 +64,11 @@ export function App() {
   }, [clients]);
 
   // Prochain numéro de facture séquentiel
+  const [currentYear] = useState(() => new Date().getFullYear());
   const getNextInvoiceNumber = () => {
-    const year = new Date().getFullYear();
     const count = invoices.length + 1;
     const padded = count < 10 ? `00${count}` : count < 100 ? `0${count}` : `${count}`;
-    return `FAC-${year}-${padded}`;
+    return `FAC-${currentYear}-${padded}`;
   };
 
   // Actions Factures

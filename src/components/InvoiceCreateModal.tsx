@@ -32,6 +32,10 @@ interface InvoiceCreateModalProps {
   nextInvoiceNumber: string;
 }
 
+// External Pure ID and Date Generators
+const createTimestampId = (prefix: string) => `${prefix}-${Date.now()}`;
+const getNowIso = () => new Date().toISOString();
+
 export const InvoiceCreateModal: React.FC<InvoiceCreateModalProps> = ({
   isOpen,
   onClose,
@@ -70,14 +74,15 @@ export const InvoiceCreateModal: React.FC<InvoiceCreateModalProps> = ({
 
   // Dates et métadonnées
   const [invoiceNumber, setInvoiceNumber] = useState<string>(nextInvoiceNumber);
-  const todayStr = new Date().toISOString().split('T')[0];
-  const [issueDate, setIssueDate] = useState<string>(todayStr);
-  const [deliveryOrServiceDate, setDeliveryOrServiceDate] = useState<string>(todayStr);
+  const [issueDate, setIssueDate] = useState<string>(() => new Date().toISOString().split('T')[0]);
+  const [deliveryOrServiceDate, setDeliveryOrServiceDate] = useState<string>(() => new Date().toISOString().split('T')[0]);
   
   // Échéance à 30 jours par défaut
-  const defaultDueDate = new Date();
-  defaultDueDate.setDate(defaultDueDate.getDate() + 30);
-  const [dueDate, setDueDate] = useState<string>(defaultDueDate.toISOString().split('T')[0]);
+  const [dueDate, setDueDate] = useState<string>(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 30);
+    return d.toISOString().split('T')[0];
+  });
 
   const [paymentTerms, setPaymentTerms] = useState<string>('Paiement par virement bancaire sous 30 jours');
   const [notes, setNotes] = useState<string>('');
@@ -189,7 +194,7 @@ export const InvoiceCreateModal: React.FC<InvoiceCreateModalProps> = ({
     }
 
     const buyer: ClientProfile = {
-      id: selectedClientId === 'custom' ? `cli-${Date.now()}` : selectedClientId,
+      id: selectedClientId === 'custom' ? createTimestampId('cli') : selectedClientId,
       name: clientName,
       siren: clientSiren.replace(/\s+/g, ''),
       vatNumber: clientVat,
@@ -211,7 +216,7 @@ export const InvoiceCreateModal: React.FC<InvoiceCreateModalProps> = ({
     }
 
     const newInvoice: Invoice = {
-      id: `inv-${Date.now()}`,
+      id: createTimestampId('inv'),
       invoiceNumber,
       issueDate,
       dueDate,
@@ -229,7 +234,7 @@ export const InvoiceCreateModal: React.FC<InvoiceCreateModalProps> = ({
       paymentTerms,
       lateFeeInterestRate: '3 fois le taux d\'intérêt légal en vigueur',
       recoveryIndemnityAmount: 40, // 40 € obligatoire B2B
-      depositedAt: status === 'DEPOSEE' ? new Date().toISOString() : undefined,
+      depositedAt: status === 'DEPOSEE' ? getNowIso() : undefined,
       facturXProfile: 'EN16931',
       notes,
     };
