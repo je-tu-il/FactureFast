@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "oxlint && tsc -b && vite build",
+    "test": "node --experimental-strip-types --test tests/facturx.test.mjs && npm run lint && npm run build",
     "preview": "vite preview"
   },
   "dependencies": {

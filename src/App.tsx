@@ -152,7 +152,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col font-sans">
+    <div className="facture-workspace min-h-screen flex flex-col font-sans">
       {/* Barre de Navigation */}
       <Navbar
         activeTab={activeTab}

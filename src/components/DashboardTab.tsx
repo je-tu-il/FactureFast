@@ -49,18 +49,14 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
   return (
     <div className="space-y-6">
       {/* 1. Alerte Légale & Statut Réforme 1er Septembre 2026 */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-2xl p-6 sm:p-7 shadow-lg">
+      <div className="facture-intro text-white p-5 sm:p-7">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 backdrop-blur-xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Réforme en vigueur depuis le 1er Septembre 2026
-            </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Votre entreprise est 100% conforme à la facturation électronique
             </h1>
             <p className="text-slate-300 text-sm leading-relaxed">
-              Toutes les entreprises françaises ont désormais l'obligation légale de pouvoir <strong className="text-white">recevoir</strong> des factures électroniques (Factur-X / UBL / CII) et d'émettre avec les <strong className="text-white">4 nouvelles mentions obligatoires</strong>.
+              Suivez vos factures, importez les documents reçus et retrouvez les paiements en attente.
             </p>
           </div>
 
@@ -83,11 +79,10 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
         </div>
 
         {/* Décoration d'arrière-plan */}
-        <div className="absolute right-0 top-0 -mt-12 -mr-12 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
       </div>
 
       {/* 2. KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="facture-kpis grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         {/* Ventes Émises */}
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between">

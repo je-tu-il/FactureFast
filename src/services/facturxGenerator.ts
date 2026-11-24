@@ -7,7 +7,7 @@ import type { Invoice } from '../types/invoice';
 export function generateFacturXXml(invoice: Invoice): string {
   const formatDate102 = (dateStr: string) => {
     // Format YYYYMMDD attendu par le standard CII
-    return dateStr.replace(/-/g, '');
+    return escapeXml(dateStr.replace(/-/g, ''));
   };
 
   const sellerSirenClean = invoice.seller.siren.replace(/\s+/g, '');
@@ -129,7 +129,7 @@ export function generateFacturXXml(invoice: Invoice): string {
       <ram:SellerTradeParty>
         <ram:Name>${escapeXml(invoice.seller.name)}</ram:Name>
         <ram:SpecifiedLegalOrganization>
-          <ram:ID schemeID="0002">${sellerSirenClean}</ram:ID>
+          <ram:ID schemeID="0002">${escapeXml(sellerSirenClean)}</ram:ID>
         </ram:SpecifiedLegalOrganization>
         <ram:PostalTradeAddress>
           <ram:PostcodeCode>${escapeXml(invoice.seller.postalCode)}</ram:PostcodeCode>
@@ -146,7 +146,7 @@ export function generateFacturXXml(invoice: Invoice): string {
       <ram:BuyerTradeParty>
         <ram:Name>${escapeXml(invoice.buyer.name)}</ram:Name>
         <ram:SpecifiedLegalOrganization>
-          <ram:ID schemeID="0002">${buyerSirenClean}</ram:ID>
+          <ram:ID schemeID="0002">${escapeXml(buyerSirenClean)}</ram:ID>
         </ram:SpecifiedLegalOrganization>
         <ram:PostalTradeAddress>
           <ram:PostcodeCode>${escapeXml(invoice.buyer.postalCode)}</ram:PostcodeCode>
@@ -208,7 +208,9 @@ export function generateFacturXXml(invoice: Invoice): string {
 
 function escapeXml(unsafe: string): string {
   if (!unsafe) return '';
-  return unsafe
+  // eslint-disable-next-line no-control-regex -- XML 1.0 forbids these code points.
+  const forbiddenXmlCharacters = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g;
+  return unsafe.replace(forbiddenXmlCharacters, '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

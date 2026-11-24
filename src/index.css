@@ -22,3 +22,16 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Billing workspace */
+.facture-workspace { background: linear-gradient(#edf2fa, #f7f9fc 34rem); }
+.facture-workspace .facture-intro { background: #1c304f; border-radius: 18px; box-shadow: none; }
+.facture-intro h1 { font-size: clamp(1.65rem, 4vw, 2.65rem); line-height: 1.08; letter-spacing: -.05em; }
+.facture-kpis { gap: 12px; }
+.facture-kpis > div { border-radius: 16px; min-width: 0; }
+.facture-kpis :is(.text-2xl, .text-3xl) { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.facture-workspace :where(button, select, input, a):focus-visible { outline: 2px solid #335bd0; outline-offset: 3px; }
+@media (max-width: 520px) {
+  .facture-workspace .facture-navbar > div > div:first-child { min-height: 64px; height: auto; gap: 8px; flex-wrap: wrap; padding-block: 8px; }
+  .facture-navbar .facture-header-badge { display: none; }
+}
